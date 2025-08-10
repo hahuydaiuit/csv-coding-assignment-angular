@@ -39,17 +39,22 @@ export class TaskDetailComponent implements OnInit, OnDestroy {
 	ngOnInit(): void {
 		this.initForm();
 
-		this.route.paramMap.subscribe((params) => {
-			const taskIdWithPrefix = params.get('id');
+		this.subscription.add(
+			this.route.paramMap.subscribe((params) => {
+				const taskIdWithPrefix = params.get('id');
 
-			if (taskIdWithPrefix.includes('task-') || taskIdWithPrefix.includes('TASK-')) {
-				this.taskId = parseInt(taskIdWithPrefix.split('-')[1], 10);
-				this.initData();
-			} else {
-				this.snackBarService.openSnackBar('Task not found!', '', 'start', 'bottom', 'panel-error');
-				this.router.navigate(['/tasks']);
-			}
-		});
+				if (
+					taskIdWithPrefix &&
+					(taskIdWithPrefix.includes('task-') || taskIdWithPrefix.includes('TASK-'))
+				) {
+					this.taskId = parseInt(taskIdWithPrefix.split('-')[1], 10);
+					this.initData();
+				} else {
+					this.snackBarService.openSnackBar('Task not found!', '', 'start', 'bottom', 'panel-error');
+					this.router.navigate(['/tasks']);
+				}
+			})
+		);
 	}
 
 	initData() {
