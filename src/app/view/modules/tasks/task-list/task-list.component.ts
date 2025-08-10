@@ -51,6 +51,7 @@ export class TaskListComponent implements OnInit, OnDestroy {
 					this.isLoading = false;
 				},
 				(error) => {
+					this.isLoading = false;
 					this.snackBarService.openSnackBar('Something was wrong!', '', 'start', 'bottom', 'panel-error');
 				}
 			)
@@ -76,6 +77,7 @@ export class TaskListComponent implements OnInit, OnDestroy {
 					this.isLoading = false;
 				},
 				() => {
+					this.isLoading = false;
 					this.snackBarService.openSnackBar('Something was wrong!', '', 'start', 'bottom', 'panel-error');
 				}
 			)
@@ -84,10 +86,12 @@ export class TaskListComponent implements OnInit, OnDestroy {
 
 	buildTaskAssignee() {
 		this.tasks.forEach((task) => {
-			const userAssignee = this.users.find((user) => user.id === task.assigneeId);
-			task.logo = userAssignee.logo;
-			task.bgColor = userAssignee.bgColor;
-			task.assigneeName = userAssignee.name;
+			const userAssignee = this.users?.find((user) => user.id === task.assigneeId);
+			if (userAssignee) {
+				task.logo = userAssignee.logo;
+				task.bgColor = userAssignee.bgColor;
+				task.assigneeName = userAssignee.name;
+			}
 		});
 	}
 

@@ -14,6 +14,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import { TaskDialogComponent } from '@app/shared/components/task-dialog/task-dialog.component';
+import { UserService } from '../../users/services/user.service';
 
 export const MatDialogRefMock = {
 	componentInstance: {
@@ -25,6 +26,7 @@ describe('TaskListComponent', () => {
 	let component: TaskListComponent;
 	let fixture: ComponentFixture<TaskListComponent>;
 	let tasksService: TasksService;
+  let userService: UserService;
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
 			declarations: [TaskListComponent, TaskItemComponent, FilterComponent, TaskDialogComponent],
@@ -32,6 +34,7 @@ describe('TaskListComponent', () => {
 			providers: [
 				TasksService,
 				SnackBarService,
+        UserService,
 				{
 					provide: MatDialogRef,
 					useValue: MatDialogRefMock,
@@ -44,9 +47,10 @@ describe('TaskListComponent', () => {
 		fixture = TestBed.createComponent(TaskListComponent);
 		component = fixture.componentInstance;
 		tasksService = TestBed.inject(TasksService);
+    userService = TestBed.inject(UserService);
 
 		spyOn(tasksService, 'getAllTasks').and.returnValue(of(storedTasks));
-		spyOn(tasksService, 'getAllUsers').and.returnValue(of(storedUsers));
+		spyOn(userService, 'getAllUsers').and.returnValue(of(storedUsers));
 		spyOn(tasksService, 'updateTask').and.returnValue(of({}));
 		fixture.detectChanges();
 	});

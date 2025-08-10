@@ -16,6 +16,5 @@ export const buildTaskItem = (tasks: Task[]) => {
 		}
 	});
 
-	console.log('tasksItem: ', tasksItem);
 	return tasksItem;
 };
